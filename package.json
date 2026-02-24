@@ -1,0 +1,17 @@
+{
+    "name": "handaction-portal",
+    "private": true,
+    "workspaces": [
+        "backend",
+        "frontend"
+    ],
+    "scripts": {
+        "dev:backend": "cd backend && npm run dev",
+        "dev:frontend": "cd frontend && npm run dev",
+        "db:up": "docker-compose up -d",
+        "db:down": "docker-compose down",
+        "db:migrate": "cd backend && npx prisma migrate dev",
+        "db:seed": "cd backend && npx prisma db seed",
+        "db:studio": "cd backend && npx prisma studio"
+    }
+}

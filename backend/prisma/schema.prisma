@@ -1,0 +1,171 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AthletePosition {
+  GOLEIRO
+  PONTA_ESQUERDA
+  PONTA_DIREITA
+  ARMADOR_ESQUERDO
+  ARMADOR_CENTRAL
+  ARMADOR_DIREITO
+  PIVO
+}
+
+enum AthleteStatus {
+  ATIVO
+  LESIONADO
+  AFASTADO
+  RECUPERACAO
+}
+
+enum MatchType {
+  CAMPEONATO
+  AMISTOSO
+  COPA
+  TORNEIO
+}
+
+enum GoalType {
+  CAMPO
+  SETE_METROS
+  CONTRA
+  PASSE_ERRADO
+  ERRO_GOLEIRO
+  CONTRA_ATAQUE
+}
+
+model Athlete {
+  id              String            @id @default(uuid())
+  name            String
+  jerseyNumber    Int
+  position        AthletePosition
+  status          AthleteStatus     @default(ATIVO)
+  photoUrl        String?
+  birthDate       DateTime
+  weight          Float
+  height          Float
+  dominantHand    String            @default("RIGHT")
+  nationality     String            @default("Brasileiro")
+  notes           String?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  evaluations     PhysicalEvaluation[]
+  injuryHistory   InjuryRecord[]
+
+  @@map("athletes")
+}
+
+model PhysicalEvaluation {
+  id              String    @id @default(uuid())
+  athleteId       String
+  athlete         Athlete   @relation(fields: [athleteId], references: [id], onDelete: Cascade)
+  date            DateTime
+  weight          Float
+  height          Float
+  bodyFat         Float?
+  verticalJump    Float?   // em cm
+  sprintTime      Float?   // 30m em segundos
+  vo2Max          Float?
+  gripStrength    Float?   // kg
+  agility         Float?   // T-Test em segundos
+  notes           String?
+  evaluator       String?
+  createdAt       DateTime @default(now())
+
+  @@map("physical_evaluations")
+}
+
+model InjuryRecord {
+  id              String    @id @default(uuid())
+  athleteId       String
+  athlete         Athlete   @relation(fields: [athleteId], references: [id], onDelete: Cascade)
+  injuryType      String
+  bodyPart        String
+  startDate       DateTime
+  endDate         DateTime?
+  severity        Int       // 1-5
+  treatment       String?
+  returnStatus    Boolean   @default(false)
+  createdAt       DateTime  @default(now())
+
+  @@map("injury_records")
+}
+
+model Competition {
+  id              String    @id @default(uuid())
+  name            String
+  season          String
+  type            MatchType @default(CAMPEONATO)
+  startDate       DateTime
+  endDate         DateTime?
+  isActive        Boolean   @default(true)
+  logoUrl         String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  matches         Match[]
+  classificationImages ClassificationImage[]
+
+  @@map("competitions")
+}
+
+model Match {
+  id              String      @id @default(uuid())
+  competitionId   String
+  competition     Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+  round           Int?
+  date            DateTime
+  opponent        String
+  venue           String?
+  isHome          Boolean     @default(true)
+  goalsFor        Int         @default(0)
+  goalsAgainst    Int         @default(0)
+  possession      Float?
+  attacks         Int?
+  yellowCards     Int?
+  redCards        Int?
+  notes           String?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  goalsConceded   GoalConceded[]
+
+  @@map("matches")
+}
+
+model GoalConceded {
+  id              String    @id @default(uuid())
+  matchId         String
+  match           Match     @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  minute          Int
+  goalType        GoalType
+  scorerPosition  AthletePosition?
+  description     String?
+  videoTimestamp  String?
+  createdAt       DateTime  @default(now())
+
+  @@map("goals_conceded")
+}
+
+model ClassificationImage {
+  id              String      @id @default(uuid())
+  competitionId   String
+  competition     Competition @relation(fields: [competitionId], references: [id], onDelete: Cascade)
+  imageUrl        String
+  extractedData   Json?
+  processedAt     DateTime?
+  status          String      @default("PENDING") // PENDING, PROCESSING, DONE, ERROR
+  createdAt       DateTime    @default(now())
+
+  @@map("classification_images")
+}

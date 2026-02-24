@@ -1,0 +1,63 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type AthleteEntity {
+  birthDate: DateTime!
+  createdAt: DateTime!
+  dominantHand: String!
+  height: Float!
+  id: ID!
+  jerseyNumber: Float!
+  name: String!
+  nationality: String!
+  notes: String
+  photoUrl: String
+  position: String!
+  status: String!
+  updatedAt: DateTime!
+  weight: Float!
+}
+
+input CreateAthleteDto {
+  birthDate: String!
+  dominantHand: String
+  height: Float!
+  jerseyNumber: Float!
+  name: String!
+  nationality: String
+  notes: String
+  photoUrl: String
+  position: String!
+  weight: Float!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Mutation {
+  createAthlete(input: CreateAthleteDto!): AthleteEntity!
+  removeAthlete(id: ID!): AthleteEntity!
+  updateAthlete(id: ID!, input: UpdateAthleteDto!): AthleteEntity!
+}
+
+type Query {
+  athlete(id: ID!): AthleteEntity!
+  athletes(position: String, status: String): [AthleteEntity!]!
+}
+
+input UpdateAthleteDto {
+  birthDate: String
+  dominantHand: String
+  height: Float
+  jerseyNumber: Float
+  name: String
+  nationality: String
+  notes: String
+  photoUrl: String
+  position: String
+  status: String
+  weight: Float
+}

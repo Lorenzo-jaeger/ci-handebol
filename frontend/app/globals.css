@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --background: 240 6% 10%;
+        --foreground: 240 5% 96%;
+        --card: 240 6% 13%;
+        --card-foreground: 240 5% 96%;
+        --primary: 48 100% 50%;
+        --primary-foreground: 240 6% 10%;
+        --secondary: 240 5% 15%;
+        --secondary-foreground: 240 5% 96%;
+        --muted: 240 5% 20%;
+        --muted-foreground: 240 5% 57%;
+        --accent: 48 100% 50%;
+        --accent-foreground: 240 6% 10%;
+        --border: 240 4% 20%;
+        --input: 240 4% 18%;
+        --ring: 48 100% 50%;
+        --radius: 0.5rem;
+    }
+
+    * {
+        @apply border-border;
+    }
+
+    html {
+        color-scheme: dark;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: #0F0F14;
+        color: #F0F0F0;
+        font-family: 'Inter', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #1A1A21;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #2E2E3A;
+        border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #FFD700;
+    }
+}
+
+@layer components {
+    .ha-card {
+        @apply bg-ha-card border border-ha-border rounded-lg p-5 transition-all duration-200;
+    }
+
+    .ha-card-hover {
+        @apply ha-card hover:border-ha-yellow/40 hover:shadow-lg hover:shadow-ha-yellow/5;
+    }
+
+    .ha-badge-active {
+        @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-500/10 text-green-400 border border-green-500/20;
+    }
+
+    .ha-badge-injured {
+        @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-500/10 text-red-400 border border-red-500/20;
+    }
+
+    .ha-badge-recovery {
+        @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20;
+    }
+
+    .ha-btn-primary {
+        @apply inline-flex items-center justify-center gap-2 px-4 py-2 bg-ha-yellow text-ha-bg font-semibold rounded-lg text-sm transition-all duration-150 hover:bg-ha-yellow-hover active:scale-95 focus:outline-none focus:ring-2 focus:ring-ha-yellow/50;
+    }
+
+    .ha-btn-ghost {
+        @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-ha-muted font-medium rounded-lg text-sm transition-all duration-150 hover:bg-ha-surface hover:text-ha-text focus:outline-none;
+    }
+
+    .ha-input {
+        @apply w-full bg-ha-surface border border-ha-border rounded-lg px-3 py-2 text-sm text-ha-text placeholder:text-ha-muted focus:outline-none focus:ring-1 focus:ring-ha-yellow/60 focus:border-ha-yellow/60 transition-all duration-150;
+    }
+
+    .ha-section-title {
+        @apply text-xs font-semibold uppercase tracking-widest text-ha-muted mb-4;
+    }
+
+    .ha-stat-card {
+        @apply ha-card flex flex-col gap-1;
+    }
+
+    .sidebar-item {
+        @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-ha-muted transition-all duration-150 cursor-pointer hover:bg-ha-surface hover:text-ha-text;
+    }
+
+    .sidebar-item-active {
+        @apply sidebar-item bg-ha-yellow/10 text-ha-yellow border border-ha-yellow/20 hover:bg-ha-yellow/15 hover:text-ha-yellow;
+    }
+
+    .status-dot {
+        @apply w-2 h-2 rounded-full inline-block;
+    }
+}
